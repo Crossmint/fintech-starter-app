@@ -5,15 +5,19 @@ import { cn } from "@/lib/utils";
 import { createOrder } from "@/server-actions/createOrder";
 import { CopyWrapper } from "../common/CopyWrapper";
 
-// Get CSS variables
-const primaryColor =
-  typeof window !== "undefined"
-    ? window.getComputedStyle(document.documentElement).getPropertyValue("--primary").trim()
-    : "#000000"; // fallback color
-const primaryHoverColor =
-  typeof window !== "undefined"
-    ? window.getComputedStyle(document.documentElement).getPropertyValue("--primary-hover").trim()
-    : "#333333"; // fallback color
+// The stylesheet may not be applied yet when this module runs, so an empty value falls back to the
+// theme color from globals.css. The checkout rejects empty colors with "Unexpected error".
+function getCssVariable(name: string, fallback: string) {
+  if (typeof window === "undefined") {
+    return fallback;
+  }
+  return (
+    window.getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
+  );
+}
+
+const primaryColor = getCssVariable("--primary", "#13B601");
+const primaryHoverColor = getCssVariable("--primary-hover", "#26a64b");
 
 const CHECKOUT_APPEARANCE = {
   rules: {
