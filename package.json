@@ -10,7 +10,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@crossmint/client-sdk-react-ui": "5.6.0",
+    "@crossmint/client-sdk-react-ui": "5.6.2",
     "@heroicons/react": "2.0.18",
     "@radix-ui/react-dialog": "1.1.1",
     "@radix-ui/react-dropdown-menu": "2.1.1",
